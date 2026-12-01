@@ -5,6 +5,7 @@
 <title>MyCard遊蹤管理系統</title>
 <link rel="stylesheet" href="css/L.css">
 <link rel="stylesheet" href="css/LM.css" media="only screen and (min-width:1280px) and (max-width:1680px)">
+<link rel="stylesheet" href="css/motion.css">
 	
 <!-- jquery引入檔 -->
 <script src="js/jquery-3.6.0.min.js"></script>
@@ -12,37 +13,24 @@
 <script src="js/manager.js"></script>
 <script src="js/step.js"></script>
 
+
+<style>
+#launch-ready-title.fade-in-letters > span {
+  animation: launch-title-letter-fade 500ms ease-out var(--letter-delay) both;
+}
+@keyframes launch-title-letter-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #launch-ready-title.fade-in-letters > span { animation: none; }
+}
+</style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="topbar-left">
-    <span class="hamburger">&#9776;</span>
-	<span class="hamburger2">&#9776;</span>
-    <span class="logo">MyCard遊蹤管理系統</span>
-  </div>
-</div>
 
 <div class="layout">
-  <div class="sidebar">
-    <div class="profile">
-      <div class="avatar"></div>
-      <div>
-        <div class="profile-name">SW運推_商嘉</div>
-        <div class="profile-sub">修改密碼</div>
-      </div>
-      <button class="logout-btn">登出</button>
-    </div>
-
-    <div class="nav-item active-top">遊戲資料</div>
-    <div class="nav-item">取消案件回應 <span class="arrow">▸</span></div>
-    <div class="nav-item">公司資料維護 <span class="arrow">▸</span></div>
-    <div class="nav-item">使用者資料維護 <span class="arrow">▸</span></div>
-    <div class="nav-item">交易明細及產經資料查詢 <span class="arrow">▸</span></div>
-    <div class="nav-item">取消交易資訊 <span class="arrow">▸</span></div>
-    <div class="nav-item">廠商客服專用宣傳 <span class="arrow">▸</span></div>
-    <div class="nav-item">電註業合意未提款資料查詢 <span class="arrow">▸</span></div>
-  </div>
 
   <div class="main">
 
@@ -550,11 +538,22 @@
 
         <div class="page-header-row">
           <div class="page-header-text">
-			  <div id="return-list"><a target="_self" href="#">＜返回遊戲管理</a></div>
+			<div id="return-list"><a target="_self" href="#">＜返回遊戲管理</a></div>
             <div class="initial"><ol></ol></div><h1>新增遊戲</h1>
             <p>分步完成資料。草稿只會保留在這次開啟的頁面中</p>
-            <p class="notice-text">注意：填寫過程中如果需要先離開，記得先儲存目前資料；確認都填寫完成後，再送出審核<br>
-                                   審核通過後，MyCard 將協助您將遊戲資料公開於官網</p>
+            <div class="notice-text">
+				<span class="warning"><img src="images/warning_icon.svg" alt=""/></span><span class="warning-text">注意</span>
+				<p>填寫過程中如果需要先離開，記得先儲存目前的資料；確認都填寫完成後再送出審核，審核通過後，MyCard 將協助您將遊戲資料公開於官網</p>
+				<div class="step-hint">
+				  <ul><li>1</li><dl>填寫並儲存草稿</dl></ul>
+					<div class="next">＞</div>
+				  <ul><li>2</li><dl>送出審核</dl></ul>
+					<div class="next">＞</div>
+				  <ul><li>3</li><dl>MyCard 協助公開官網</dl></ul>
+			    </div>
+
+			</div>
+			
           </div>
           <div class="header-actions">
             <button class="btn-ghost primary-ghost" id="btnSave">儲存草稿</button>
@@ -570,34 +569,38 @@
         </div>
 
         <div class="stepper" id="stepper">
-          <div class="step-node current" data-step="1">
-            <div class="step-circle">1<span class="status-badge warn">!</span></div>
+          <div class="step-node" data-step="1">
+            <div class="step-circle">1</div>
             <span class="step-label">基本資料</span>
+			<span class="step-status" id="undone">待補充</span>
           </div>
           <div class="step-space">∣</div>
           <div class="step-node" data-step="2">
-            <div class="step-circle">2<span class="status-badge warn">!</span></div>
+            <div class="step-circle">2</div>
             <span class="step-label">遊戲介紹</span>
+			<span class="step-status" id="undone">待補充</span>
           </div>
           <div class="step-space">∣</div>
           <div class="step-node" data-step="3">
-            <div class="step-circle">3<span class="status-badge warn">!</span></div>
+            <div class="step-circle">3</div>
             <span class="step-label">儲值入口</span>
+			<span class="step-status" id="undone">待補充</span>
           </div>
           <div class="step-space">∣</div>
           <div class="step-node" data-step="4">
-            <div class="step-circle">4<span class="status-badge warn">!</span></div>
-            <span class="step-label">官方與社群連結</span>
+            <div class="step-circle">4</div>
+			  <span class="step-label">官方與社群<span class="optional">選填</span></span>
+			  <span class="step-status" id="undone">待補充</span>
           </div>
           <div class="step-space">∣</div>
           <div class="step-node" data-step="5">
-            <div class="step-circle">5<span class="status-badge warn">!</span></div>
+            <div class="step-circle">5</div>
             <span class="step-label">期望上架時間</span>
+			<span class="step-status" id="undone">待補充</span>
           </div>
         </div>
 
         <div class="content-card">
-
           <!-- Step 1: 遊戲基本識別資料 -->
           <div class="step-content" id="step-content-1">
 			<div id="status"><span class="badge">草稿</span></div>
@@ -641,7 +644,12 @@
               </div>
               <div class="field-caption">參數名稱：FacServiceId</div>
               <div class="select-wrap">
-                <input class="field-input" type="text" id="field-service-input" placeholder="請選擇 FacServiceId" readonly>
+                <select class="field-input" id="field-service-input" aria-label="介接代號" required>
+                  <option value="" disabled selected>請選擇 FacServiceId</option>
+                  <option value="小兵來對決 / binfight">小兵來對決 / binfight</option>
+                  <option value="小小兵 / MINIONS">小小兵 / MINIONS</option>
+                  <option value="大大兵 / MONSTER">大大兵 / MONSTER</option>
+                </select>
               </div>
             </div>
 
@@ -667,7 +675,7 @@
                   <div class="tooltip-popover">請填寫遊戲官方繁體中文名稱</div>
                 </span>
               </div>
-              <input class="field-input" type="text" id="field-gamecode-input" placeholder="請填寫遊戲官方繁體中文名稱">
+              <input class="field-input" type="text" id="field-official-name-input" placeholder="請填寫遊戲官方繁體中文名稱">
             </div>
           </div>
 
@@ -689,7 +697,7 @@
             <p class="block-desc">填寫遊戲介紹及展示素材，讓玩家快速了解您的遊戲</p>
 			  
 <div id="game-intro">
-	<h5>多語系設定</h5><h6>以下兩個欄位依語系分別填寫：先選語系 → 填寫名稱與介紹 → 選擇顯示地區</h6>
+	<h5>多語系設定</h5><h6>以下兩個欄位依語系分別填寫</h6>
 	
             <div class="lang-tab-row">
               <div class="lang-tabs" id="langTabs">
@@ -713,7 +721,7 @@
               <div class="field-group">
 				<h4>語系</h4><h3 id="currentLangTitle">繁體中文</h3>
                 <div class="field-label-row">
-                  <span class="field-label">遊戲名稱</span>
+					<h5>步驟 1</h5><span class="field-label">遊戲名稱</span>
                   <span class="required-star">*</span>
                   <span class="tooltip-wrap">
                     <button class="tooltip-icon" type="button">?</button>
@@ -726,7 +734,7 @@
 
               <div class="field-group">
                 <div class="field-label-row">
-                  <span class="field-label">文字介紹</span>
+                  <h5>步驟 2</h5><span class="field-label">文字介紹</span>
                   <span class="required-star">*</span>
                   <span class="tooltip-wrap">
                     <button class="tooltip-icon" type="button">?</button>
@@ -739,7 +747,7 @@
                 </div>
                 <textarea class="rt-textarea" id="field-desc-input" placeholder="介紹遊戲特色、玩法與世界觀"></textarea>
 				<div class="field-label-row">
-                  <span class="field-label">顯示地區</span>
+                  <h5>步驟 3</h5><span class="field-label">顯示地區</span>
                   <span class="required-star">*</span><span class="multiple_select">可多選</span>
                 </div>
                 <div class="field-caption">選擇此語系要在哪些地區的 MyCard 官網顯示，已被其他語系選擇的地區將無法再次選擇</div>
@@ -758,14 +766,16 @@
 </div>		  
             <div class="field-group">
               <div class="field-label-row">
-                <span class="field-label">遊戲簡稱</span>
+                <label class="field-label" for="field-shortname-input">遊戲簡稱</label>
                 <span class="tooltip-wrap">
                   <button class="tooltip-icon" type="button">?</button>
                   <div class="tooltip-popover">請填寫遊戲常用簡稱</div>
                 </span>
               </div>
               <div class="field-caption">無簡稱可不填</div>
-              <input class="field-input" type="text" id="field-shortname-input" placeholder="請填寫遊戲常用簡稱">
+              <div class="field-input tag-input shortname-field" id="field-shortname-chips">
+                <input type="text" id="field-shortname-input" placeholder="輸入簡稱後按 Enter">
+              </div>
             </div>
 
             <div class="field-group">
@@ -822,7 +832,8 @@
           </svg>
 
     <div class="upload-main-text">拖曳圖片至此上傳</div>
-    <div class="upload-format-text">支援 JPG / PNG / WEBP</div>
+    <div class="upload-format-text">建議上傳240*240px 
+JPEG/JPG/PNG/WEBP圖檔</div>
 
     <button
       type="button"
@@ -835,7 +846,16 @@
 
   <!-- 上傳後顯示縮圖 -->
   <div class="icon-preview" id="iconPreview" hidden>
-    <img id="iconPreviewImage" alt="ICON 圖片預覽" />
+    <div class="icon-thumb-wrap">
+      <img id="iconPreviewImage" alt="ICON 圖片預覽" />
+      <button type="button" class="icu6-thumb-remove icon-thumb-remove" id="iconRemoveButton" aria-label="移除遊戲Icon圖片" title="移除圖片">×</button>
+    </div>
+<style>
+.icon-preview .icon-thumb-wrap{position:relative;display:inline-block;line-height:0;max-width:100%;}
+.icon-preview .icon-thumb-wrap img{display:block;max-width:100%;}
+.icon-preview .icon-thumb-remove{position:absolute;top:6px;right:6px;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:16px;line-height:22px;text-align:center;cursor:pointer;z-index:2;}
+.icon-preview .icon-thumb-remove:hover{background:rgba(0,0,0,.85);}
+</style>
 
     <button
       type="button"
@@ -876,7 +896,8 @@
       </svg>
     </div>
     <div class="icu6-upload-title">拖曳最多 6 張圖片至此上傳</div>
-    <div class="icu6-upload-format">支援 JPG / PNG / WEBP，單張最大 10MB</div>
+    <div class="icu6-upload-format">建議上傳上傳1600*675px 橫圖<br>
+JPEG/JPG/PNG/WEBP圖檔</div>
     <button type="button" class="icu6-select-button" id="icu6SelectButton">選擇圖片</button>
   </div>
   <div class="icu6-error" id="icu6Error" aria-live="polite"></div>
@@ -897,7 +918,8 @@
               </div>
               <div class="field-caption">每個分類至少選擇 1 個標籤，最多選擇 3 個。請完成各分類的標籤選擇。</div>
               <div class="tag-row">
-                <input class="field-input tag-input" type="text" id="field-tags-input" placeholder="" readonly>
+                <div class="field-input tag-input" id="field-tag-chips" role="group" aria-label="已選取的遊戲標籤"></div>
+                <input type="hidden" id="field-tags-input">
                 <button class="btn-tag-select" type="button" id="btnTagSelect">選擇標籤</button>
               </div>
             </div>
@@ -966,47 +988,64 @@
             <div class="field-group">
               <div class="field-label-row">
                 <span class="field-label">儲值方式</span>
+				<span class="required-star">*</span>
                 <span class="tooltip-wrap">
                   <button class="tooltip-icon" type="button">?</button>
                   <div class="tooltip-popover">可複選，請勾選此遊戲提供的 MyCard 儲值方式，勾選後將顯示對應的填寫欄位</div>
                 </span>
+				<span class="tooltop-hint">可多選</span>
               </div>
               <div class="field-caption">選擇此遊戲提供的MyCard 儲值方式</div>
               <div class="checkbox-row">
-                <label class="checkbox-option"><input type="checkbox" id="topup-web" name="topupMethod" value="web"><span class="checkbox-box"></span><span>網頁儲值</span></label>
-                <label class="checkbox-option"><input type="checkbox" id="topup-mobile" name="topupMethod" value="mobile"><span class="checkbox-box"></span><span>手機內儲值</span></label>
-                <label class="checkbox-option"><input type="checkbox" id="topup-pc" name="topupMethod" value="pc"><span class="checkbox-box"></span><span>PC儲值</span></label>
+				<div id="topup_method">
+				  <li id="method_web" tabindex="0" role="button" aria-expanded="false" aria-controls="topup-section-web"><ol><img src="images/method_internet_icon.svg" alt=""/></ol><div class="method">網頁儲值</div>
+					  <input type="checkbox" id="topup-web" name="topupMethod" value="web"><div class="status"></div></li>
+				  <li id="method_mobile" tabindex="0" role="button" aria-expanded="false" aria-controls="topup-section-mobile"><ol><img src="images/method_mobile_icon.svg" alt=""/></ol><div class="method">手機內儲值</div>
+					  <input type="checkbox" id="topup-mobile" name="topupMethod" value="mobile"><div class="status"></div></li>
+				  <li id="method_pc" tabindex="0" role="button" aria-expanded="false" aria-controls="topup-section-pc"><ol><img src="images/method_pc_icon.svg" alt=""/></ol><div class="method">PC儲值</div>
+					  <input type="checkbox" id="topup-pc" name="topupMethod" value="pc"><div class="status"></div></li>
+				</div>
+
               </div>
             </div>
-
+            
+			<div class="topup-method-prompt" style="display:none;">
+			  <span>填寫所選儲值方式的連結</span>
+			</div>	
+			
             <!-- 網頁儲值 -->
             <div id="topup-section-web" class="topup-method-box method-web" style="display:none;">
               <div class="topup-method-title-row">
+				<span class="method-icon"><img src="images/method_internet_icon.svg" alt=""/></span>
                 <span class="topup-method-tag">網頁儲值</span>
+				<div class="status" id="undone">待填寫</div>
               </div>
               <div class="field-group">
                 <div class="field-label-row">
                   <span class="field-label">web shop 連結</span>
-
+                  <span class="required-star">*</span>
                   <span class="tooltip-wrap">
                     <button class="tooltip-icon" type="button">?</button>
-                    <div class="tooltip-popover">請貼上完整網址，需以 https:// 開頭</div>
+                    <div class="tooltip-popover">請貼上完整網址，需以 https:// 或 http:// 開頭</div>
                   </span>
                 </div>
                 <div class="field-caption">提供含MyCard 儲值功能的網頁商店連結</div>
-                <input class="field-input" type="text" id="field-webshop-input" placeholder="請填寫遊戲商城連結">
+                <input class="field-input" type="text" id="field-webshop-input" placeholder="請填寫遊戲商城連結" aria-describedby="field-webshop-error">
+                <div class="field-error-msg" id="field-webshop-error" style="display:none; justify-content:center; text-align:center;">請提供https://開頭的正確網址形式</div>
               </div>
             </div>
 
             <!-- 手機內儲值 -->
             <div id="topup-section-mobile" class="topup-method-box method-mobile" style="display:none;">
               <div class="topup-method-title-row">
+				<span class="method-icon"><img src="images/method_mobile_icon.svg" alt=""/></span>
                 <span class="topup-method-tag">手機內儲值</span>
+				<div class="status" id="undone">待填寫</div>
               </div>
               <div class="field-group">
                 <div class="field-label-row">
                   <span class="field-label">Android APK 連結</span>
- 
+                  <span class="required-star">*</span>
                   <span class="tooltip-wrap">
                     <button class="tooltip-icon" type="button">?</button>
                     <div class="tooltip-popover">請提供可直接下載 APK 安裝檔的網址</div>
@@ -1021,23 +1060,26 @@
                   <span class="field-label">iOS App Store 連結</span>
                   <span class="tooltip-wrap">
                     <button class="tooltip-icon" type="button">?</button>
-                    <div class="tooltip-popover">請貼上完整的 App Store 商店網址，需以 https:// 開頭</div>
+                    <div class="tooltip-popover">請貼上完整的 App Store 商店網址，需以 https:// 或 http:// 開頭</div>
                   </span>
                 </div>
                 <div class="field-caption">如iOS 版提供MyCard儲值入口，請填寫App Store下載連結</div>
-                <input class="field-input" type="text" id="field-iosappstore-input" placeholder="如 iOS 版本提供 MyCard 儲值入口，請填寫 App Store 下載連結">
+                <input class="field-input" type="text" id="field-iosappstore-input" placeholder="如 iOS 版本提供 MyCard 儲值入口，請填寫 App Store 下載連結" aria-describedby="field-iosappstore-error">
+                <div class="field-error-msg" id="field-iosappstore-error" style="display:none; justify-content:center; text-align:center;">請提供https://開頭的正確網址形式</div>
               </div>
             </div>
 
             <!-- PC儲值 -->
             <div id="topup-section-pc" class="topup-method-box method-pc" style="display:none;">
               <div class="topup-method-title-row">
+				<span class="method-icon"><img src="images/method_pc_icon.svg" alt=""/></span>
                 <span class="topup-method-tag">PC儲值</span>
+				<div class="status" id="undone">待填寫</div>
               </div>
               <div class="field-group">
                 <div class="field-label-row">
                   <span class="field-label">PC版 連結</span>
- 
+                  <span class="required-star">*</span>
                   <span class="tooltip-wrap">
                     <button class="tooltip-icon" type="button">?</button>
                     <div class="tooltip-popover">請提供 PC 版下載或啟動網址。</div>
@@ -1050,22 +1092,11 @@
 
             <!-- 帳號不相通（所有欄位最下方，非必填） -->
             <div class="field-group" id="topup-account-not-shared-group">
-              <div class="field-label-row">
-                <span class="field-label">帳號不相通</span>
-                <span class="tooltip-wrap">
-                  <button class="tooltip-icon" type="button">?</button>
-                  <div class="tooltip-popover">請確認用戶是否可使用同一遊戲帳號，在不同裝置（如網頁／手機／PC）間繼續遊玩進度</div>
-                </span>
-              </div>
-              <div class="field-caption warn">請依遊戲實際帳號規則選擇，供 MyCard 客服查詢玩家問題時參考</div>
-              <div class="radio-row">
-                <label class="radio-option"><input type="radio" name="accountNotShared" value="yes"><span class="radio-dot"></span><span>是</span></label>
-                <label class="radio-option"><input type="radio" name="accountNotShared" value="no"><span class="radio-dot"></span><span>否</span></label>
-              </div>
+              <div class="tooltop-hint2">請先選擇儲值方式，系統會依選擇展開對應的連結欄位</div>
             </div>
           </div>
 
-          <!-- Step 4: 官方與社群連結 -->
+          <!-- Step 4: 官方與社群 -->
           <div class="step-content" id="step-content-4" style="display:none;">
 			<div id="status"><span class="badge">草稿</span></div>
 			<div id="button_list">
@@ -1079,11 +1110,12 @@
 			    <div id="copyright">©Soft-World Corp. All Rights Reserved.</div>
               </div>
 			</div>
-            <h2 class="block-title">官方與社群連結</h2>
+            <h2 class="block-title">官方與社群</h2>
             <p class="block-desc">提供遊戲官方網站及社群資訊，方便玩家取得最新消息</p>
 
             <div class="field-group">
               <div class="field-label-row">
+				<span class="social-icon"><img src="images/community_icon/website.svg" alt=""/></span>
                 <span class="field-label">官方網站連結</span>
                 <span class="tooltip-wrap">
                   <button class="tooltip-icon" type="button">?</button>
@@ -1096,15 +1128,62 @@
 
             <div class="field-group">
               <div class="field-label-row">
-                <span class="field-label">粉絲團連結</span>
+				<span class="social-icon"><img src="images/community_icon/facebook.svg" alt=""/></span>
+                <span class="field-label">Facebook 粉絲團連結</span>
                 <span class="tooltip-wrap">
-                  <button class="tooltip-icon" type="button">?</button>
+                <button class="tooltip-icon" type="button">?</button>
                   <div class="tooltip-popover">請貼上完整的粉絲專頁或社群網址，需以 https:// 開頭</div>
                 </span>
               </div>
               <div class="field-caption">提供遊戲官方粉絲團連結，方便用戶查看遊戲最新消息</div>
               <input class="field-input" type="text" id="field-fanpage-input" placeholder="https://">
             </div>
+
+            <div id="extra-social-fields"></div>
+            <section class="social-more" aria-labelledby="social-more-title">
+              <h3 id="social-more-title">還有更多認識我的地方</h3>
+              <div id="social-platforms" class="social-platforms">
+                <button class="social-add" type="button" data-platform="yt">
+                  <span class="social-icon" aria-hidden="true" style="background:#ff0033">▶</span><span class="social-name">YouTube</span><span aria-hidden="true">＋</span>
+                </button>
+                <button class="social-add" type="button" data-platform="x">
+                  <span class="social-icon" aria-hidden="true" style="background:#111"><img src="images/community_icon/X.svg" alt=""/></span><span class="social-name">X</span><span aria-hidden="true">＋</span>
+                </button>
+                <button class="social-add" type="button" data-platform="tt">
+                  <span class="social-icon" aria-hidden="true" style="background:#111"><img src="images/community_icon/TikTok.svg" alt=""/></span><span class="social-name">TikTok</span><span aria-hidden="true">＋</span>
+                </button>
+                <button class="social-add" type="button" data-platform="th">
+                  <span class="social-icon" aria-hidden="true" style="background:#111"><img src="images/community_icon/Treads.svg" alt=""/></span><span class="social-name">Treads</span><span aria-hidden="true">＋</span>
+                </button>
+                <button class="social-add" type="button" data-platform="ig">
+                  <span class="social-icon" aria-hidden="true" style="background:linear-gradient(45deg,#f9a03f,#d6249f,#5851db)"><img src="images/community_icon/Instagram.svg" alt=""/></span><span class="social-name">Instagram</span><span aria-hidden="true">＋</span>
+                </button>
+                <button class="social-add" type="button" data-platform="bh">
+                  <span class="social-icon" aria-hidden="true" style="background:#00a0d2">巴</span><span class="social-name">巴哈姆特</span><span aria-hidden="true">＋</span>
+                </button>
+                <button class="social-add" type="button" data-platform="dc">
+                  <span class="social-icon" aria-hidden="true" style="background:#5865f2"><img src="images/community_icon/Discord.svg" alt=""/></span><span class="social-name">Discord</span><span aria-hidden="true">＋</span>
+                </button>
+                <button class="social-add" type="button" data-platform="ln">
+                  <span class="social-icon" aria-hidden="true" style="background:#06c755"><img src="images/community_icon/LINE.svg" alt=""/></span><span class="social-name">LINE</span><span aria-hidden="true">＋</span>
+                </button>
+                <button class="social-add" type="button" data-platform="rd">
+                  <span class="social-icon" aria-hidden="true" style="background:#ff4500"><img src="images/community_icon/Reddit.svg" alt=""/></span><span class="social-name">Reddit</span><span aria-hidden="true">＋</span>
+                </button>
+                <span id="social-platforms-empty" hidden>已加入全部平台</span>
+              </div>
+            </section>
+            <template id="social-field-template">
+              <div class="field-group social-field">
+                <div class="social-field-content">
+                  <div class="social-field-heading">
+                    <label class="field-label"></label>
+                    <button class="social-remove" type="button">× 移除</button>
+                  </div>
+                  <input class="field-input" type="text" inputmode="url" autocomplete="off">
+                </div>
+              </div>
+            </template>
           </div>
 
           <!-- Step 5: 期望上架時間 -->
@@ -1119,8 +1198,7 @@
 				<button class="btn-sub2 primary-ghost" id="btnDraft5" style="display:inline;align-items:right;">儲存草稿</button>
 				<div id="copyright">©Soft-World Corp. All Rights Reserved.</div>			
 			</div>
-            <h2 class="block-title">上架時間</h2>
-            <p class="block-desc">設定預計上架時間，送出前請確認資料無誤</p>
+            <h2 class="block-ready" id="launch-ready-title" aria-label="準備好上架你的遊戲了嗎？"><span aria-hidden="true" style="--letter-delay:0ms">準</span><span aria-hidden="true" style="--letter-delay:60ms">備</span><span aria-hidden="true" style="--letter-delay:120ms">好</span><span aria-hidden="true" style="--letter-delay:180ms">上</span><span aria-hidden="true" style="--letter-delay:240ms">架</span><span aria-hidden="true" style="--letter-delay:300ms">你</span><span aria-hidden="true" style="--letter-delay:360ms">的</span><span aria-hidden="true" style="--letter-delay:420ms">遊</span><span aria-hidden="true" style="--letter-delay:480ms">戲</span><span aria-hidden="true" style="--letter-delay:540ms">了</span><span aria-hidden="true" style="--letter-delay:600ms">嗎</span><span aria-hidden="true" style="--letter-delay:660ms">？</span></h2>
 
             <div class="field-group">
               <div class="field-label-row">
@@ -1131,9 +1209,9 @@
                   <div class="tooltip-popover">點擊欄位開啟時間選擇器，選擇您期望曝光的日期與時間（精確到分鐘）</div>
                 </span>
               </div>
-			   <div class="field-caption">實際上架時間依審核結果為準</div>
               <div class="datetime-wrap">
-                <input class="field-input" type="text" id="field-datetime-input" placeholder="2026/09/11 15:30" readonly>
+                <input class="field-input" type="text" id="field-datetime-input" placeholder="實際上架時間依審核結果為準
+" readonly>
                 <div class="dt-picker" id="dtPicker">
                   <div class="dt-cal-header">
                     <button type="button" class="dt-nav" id="dtPrevMonth">‹</button>
@@ -1183,7 +1261,359 @@
       <h3>選擇標籤</h3>
       <button class="tag-modal-close" id="tagModalClose" type="button">✕</button>
     </div>
-    <div class="tag-modal-body" id="tagModalBody"></div>
+    <div class="tag-modal-body" id="tagModalBody">
+	  <div class="tag-category" data-group="product">
+		  <div class="tag-category-head">
+			  <span class="tag-category-name">產品分類</span>
+			  <span class="tag-category-count" data-state="ok">已選取 0/3</span>
+			  <span class="tag-category-error"></span>
+		  </div>
+		  <div class="tag-pill-row">
+		      <div class="tag-pill"><span class="tag-pill-dot"></span><span>線上遊戲</span></div>
+		      <div class="tag-pill"><span class="tag-pill-dot"></span><span>網頁遊戲</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>手機遊戲</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>單機遊戲</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>會員</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>金流平台</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>直播交友</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>棋牌益智</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>動漫平台</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>娛樂命理</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>社群平台</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>遊戲平台</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>AI</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>工具軟體</span></div>
+		  </div>
+	  </div> 
+		
+	  <div class="tag-category" data-group="genre">
+		  <div class="tag-category-head">
+			  <span class="tag-category-name">遊戲類型</span>
+			  <span class="tag-category-count" data-state="ok">已選取 0/3</span>
+			  <span class="tag-category-error"></span>
+		  </div>
+		  <div class="tag-pill-row">
+		      <div id="tag-tpye01" class="tag-pill" data-panel="ACT"><span class="tag-pill-dot"></span><span>動作冒險</span></div>
+			    <div id="tag-tpye01r" class="tag-pill-selected" data-panel="ACT"><span class="tag-pill-dot"></span><span>動作冒險</span></div>
+		      <div id="tag-tpye02" class="tag-pill" data-panel="BC"><span class="tag-pill-dot"></span><span>棋牌益智</span></div>
+			    <div id="tag-tpye02r" class="tag-pill-selected" data-panel="BC"><span class="tag-pill-dot"></span><span>棋牌益智</span></div>
+			  <div id="tag-tpye03" class="tag-pill" data-panel="LEISURE"><span class="tag-pill-dot"></span><span>休閒娛樂</span></div>
+			    <div id="tag-tpye03r" class="tag-pill-selected" data-panel="LEISURE"><span class="tag-pill-dot"></span><span>休閒娛樂</span></div>
+			  <div id="tag-tpye04" class="tag-pill" data-panel="EBOOK"><span class="tag-pill-dot"></span><span>電子書籍</span></div>
+			    <div id="tag-tpye04r" class="tag-pill-selected" data-panel="EBOOK"><span class="tag-pill-dot"></span><span>電子書籍</span></div>
+			  <div id="tag-tpye05" class="tag-pill" data-panel="EDU"><span class="tag-pill-dot"></span><span>家庭教育</span></div>
+			    <div id="tag-tpye05r" class="tag-pill-selected" data-panel="EDU"><span class="tag-pill-dot"></span><span>家庭教育</span></div>
+			  <div id="tag-tpye06" class="tag-pill" data-panel="MUSIC"><span class="tag-pill-dot"></span><span>音樂節奏</span></div>
+			    <div id="tag-tpye06r" class="tag-pill-selected" data-panel="MUSIC"><span class="tag-pill-dot"></span><span>音樂節奏</span></div>
+			  <div id="tag-tpye07" class="tag-pill" data-panel="SOCIAL"><span class="tag-pill-dot"></span><span>社交互動</span></div>
+			    <div id="tag-tpye07r" class="tag-pill-selected" data-panel="SOCIAL"><span class="tag-pill-dot"></span><span>社交互動</span></div>
+			  <div id="tag-tpye08" class="tag-pill" data-panel="SPG"><span class="tag-pill-dot"></span><span>運動競速</span></div>
+		    	<div id="tag-tpye08r" class="tag-pill-selected" data-panel="SPG"><span class="tag-pill-dot"></span><span>運動競速</span></div>
+			  <div id="tag-tpye09" class="tag-pill" data-panel="SLG"><span class="tag-pill-dot"></span><span>策略摸擬</span></div>
+			    <div id="tag-tpye09r" class="tag-pill-selected" data-panel="SLG"><span class="tag-pill-dot"></span><span>策略摸擬</span></div>
+			  <div id="tag-tpye10" class="tag-pill" data-panel="PUZ"><span class="tag-pill-dot"></span><span>益智解謎</span></div>
+			    <div id="tag-tpye10r" class="tag-pill-selected" data-panel="PUZ"><span class="tag-pill-dot"></span><span>益智解謎</span></div>
+			  <div id="tag-tpye11" class="tag-pill" data-panel="RPG"><span class="tag-pill-dot"></span><span>角色拌演</span></div>
+			    <div id="tag-tpye11r" class="tag-pill-selected" data-panel="RPG"><span class="tag-pill-dot"></span><span>角色拌演</span></div>
+			  <div id="tag-tpye12" class="tag-pill" data-panel="TABG"><span class="tag-pill-dot"></span><span>卡牌桌遊</span></div>
+			    <div id="tag-tpye12r" class="tag-pill-selected" data-panel="TABG"><span class="tag-pill-dot"></span><span>卡牌桌遊</span></div>
+			  <div id="tag-tpye13" class="tag-pill" data-panel="PP"><span class="tag-pill-dot"></span><span>平台點數</span></div>
+			    <div id="tag-tpye13r" class="tag-pill-selected" data-panel="PP"><span class="tag-pill-dot"></span><span>平台點數</span></div>
+		  </div>
+	  </div>
+		
+	  <!--動作冒險-彈出tag選單-->	
+	  <div id="ACT" class="tag-category">
+	  <div class="tag-sub-category">
+		  <div class="tag-category-head">
+			  <span class="tag-category-name">動作冒險</span>
+			  <span class="tag-category-count" data-state="ok">已選取 0/3</span>
+			  <span class="tag-category-error"></span>
+		  </div>
+		  <div class="tag-pill-row">
+		      <div id="ACT-01" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>格鬥</span></div>
+		      <div id="ACT-02" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>打擊</span></div>
+		      <div id="ACT-03" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>射擊</span></div>
+		      <div id="ACT-04" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>生存</span></div>
+		  </div>
+	  </div>
+	  </div>
+		
+	  <!--棋牌益智-彈出tag選單-->	
+	  <div id="BC" class="tag-category">
+	  <div class="tag-sub-category">
+		      <div class="tag-category-head">
+		      <span class="tag-category-name">棋牌益智</span>
+			  <span class="tag-category-count" data-state="ok">已選取 0/3</span>
+		      <span class="tag-category-error"></span>
+		  </div>
+		  <div class="tag-pill-row">
+		      <div id="BC-01" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>麻將</span></div>
+		      <div id="BC-02" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>撲克</span></div>
+		      <div id="BC-03" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>骰子</span></div>
+		      <div id="BC-04" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>機台</span></div>
+		      <div id="BC-05" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>運彩</span></div>
+		      <div id="BC-06" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>賽馬</span></div>
+		      <div id="BC-07" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>捕魚</span></div>
+		  </div>
+	  </div>
+	  </div>
+		
+	  <!--休閒娛樂-彈出tag選單-->	
+	  <div id="LEISURE" class="tag-category">
+	  <div class="tag-sub-category">
+		  <div class="tag-category-head">
+		      <span class="tag-category-name">休閒娛樂</span>
+			  <span class="tag-category-count" data-state="ok">已選取 0/3</span>
+		      <span class="tag-category-error"></span>
+		  </div>
+		  <div class="tag-pill-row">
+		      <div id="LEISURE-01" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>釣魚</span></div>
+		      <div id="LEISURE-02" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>農場</span></div>
+		      <div id="LEISURE-03" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>開運</span></div>
+		      <div id="LEISURE-04" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>算命</span></div>
+		      <div id="LEISURE-05" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>影音</span></div>
+		  </div>
+	  </div>
+      </div>
+		
+	  <!--電子書籍-彈出tag選單-->	
+	  <div id="EBOOK" class="tag-category">
+	  <div class="tag-sub-category">
+		  <div class="tag-category-head">
+		      <span class="tag-category-name">電子書籍</span>
+			  <span class="tag-category-count" data-state="ok">已選取 0/3</span>
+		      <span class="tag-category-error"></span>
+		  </div>
+		  <div class="tag-pill-row">
+		      <div id="EBOOK-01" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>小說</span></div>
+		      <div id="EBOOK-02" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>電子書</span></div>
+		      <div id="EBOOK-03" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>漫畫</span></div>
+		  </div>
+	  </div>
+	  </div>
+ 		
+      <!--家庭教育-彈出tag選單-->	
+	  <div id="EDU" class="tag-category">
+	  <div class="tag-sub-category">
+		  <div class="tag-category-head">
+		      <span class="tag-category-name">家庭教育</span>
+			  <span class="tag-category-count" data-state="ok">已選取 0/3</span>
+		      <span class="tag-category-error"></span>
+		  </div>
+		  <div class="tag-pill-row">
+		      <div id="EDU-01" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>課程</span></div>
+		  </div>
+	  </div>
+	  </div>
+		  
+		
+	  <!--音樂節奏-彈出tag選單-->	
+	  <div id="MUSIC" class="tag-category">
+	  <div class="tag-sub-category">
+		  <div class="tag-category-head">
+		      <span class="tag-category-name">音樂節奏</span>
+			  <span class="tag-category-count" data-state="ok">已選取 0/3</span>
+		      <span class="tag-category-error"></span>
+		  </div>
+		  <div class="tag-pill-row">
+		      <div id="MUSIC-01" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>鈴聲</span></div>
+		      <div id="MUSIC-02" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>歌曲</span></div>
+		      <div id="MUSIC-03" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>音樂遊戲</span></div>
+		  </div>
+	  </div>
+	  </div>
+		
+	  <!--社交互動-彈出tag選單-->	
+	  <div id="SOCIAL" class="tag-category">
+	  <div class="tag-sub-category">
+		      <div class="tag-category-head">
+		      <span class="tag-category-name">社交互動</span>
+			  <span class="tag-category-count" data-state="ok">已選取 0/3</span>
+		      <span class="tag-category-error"></span>
+		  </div>
+		  <div class="tag-pill-row">
+		      <div id="SOCIAL-01" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>交友</span></div>
+		      <div id="SOCIAL-02" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>直播</span></div>
+		      <div id="SOCIAL-03" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>討論區</span></div>
+		      <div id="SOCIAL-04" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>BBS</span></div>
+		      <div id="SOCIAL-05" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>論壇</span></div>
+		      <div id="SOCIAL-06" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>通訊軟體</span></div>
+		      <div id="SOCIAL-07" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>Line</span></div>
+		  </div>
+	  </div>
+	  </div>
+		
+	  <!--運動競速-彈出tag選單-->	
+	  <div id="SPG" class="tag-category">
+	  <div class="tag-sub-category">
+		  <div class="tag-category-head">
+			  <span class="tag-category-name">運動競速</span>
+			  <span class="tag-category-count" data-state="ok">已選取 0/3</span>
+			  <span class="tag-category-error"></span>
+		  </div>
+		  <div class="tag-pill-row">
+		      <div id="SPG-01" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>賽車</span></div>
+			  <div id="SPG-02" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>足球</span></div>
+			  <div id="SPG-03" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>籃球</span></div>
+			  <div id="SPG-04" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>棒球</span></div>
+			  <div id="SPG-05" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>撞球</span></div>
+			  <div id="SPG-06" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>網球</span></div>
+			  <div id="SPG-07" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>排球</span></div>
+		  </div>
+	  </div>
+	  </div>
+		  
+	  <!--策略摸擬-彈出tag選單-->	
+	  <div id="SLG" class="tag-category">
+	  <div class="tag-sub-category">
+		  <div class="tag-category-head">
+			  <span class="tag-category-name">策略摸擬</span>
+			  <span class="tag-category-count" data-state="ok">已選取 0/3</span>
+			  <span class="tag-category-error"></span>
+		  </div>
+		  <div class="tag-pill-row">
+		      <div id="SLG-01" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>塔防</span></div>
+			  <div id="SLG-02" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>經營</span></div>
+			  <div id="SLG-03" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>養成</span></div>
+			  <div id="SLG-04" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>造型</span></div>
+			  <div id="SLG-05" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>國戰</span></div>
+			  <div id="SLG-06" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>海盜</span></div>
+		  </div>
+	  </div>
+	  </div>
+		
+	  <!--益智解謎-彈出tag選單-->	
+	  <div id="PUZ" class="tag-category">
+	  <div class="tag-sub-category">
+		  <div class="tag-category-head">
+			  <span class="tag-category-name">益智解謎</span>
+			  <span class="tag-category-count" data-state="ok">已選取 0/3</span>
+			  <span class="tag-category-error"></span>
+		  </div>
+		  <div class="tag-pill-row">
+		      <div id="PUZ-01" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>棋類</span></div>
+			  <div id="PUZ-02" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>拚圖</span></div>
+			  <div id="PUZ-03" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>大富翁</span></div>
+			  <div id="PUZ-04" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>方塊</span></div>
+			  <div id="PUZ-05" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>泡泡</span></div>
+			  <div id="PUZ-06" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>彈珠</span></div>
+			  <div id="PUZ-07" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>問答</span></div>
+			  <div id="PUZ-08" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>迷宮</span></div>
+		  </div>
+	  </div>
+	  </div>
+		
+	  <!--卡牌桌遊-彈出tag選單-->	
+	  <div id="TABG" class="tag-category">
+		  <div class="tag-category-head">
+			  <span class="tag-category-name">卡牌桌遊</span>
+			  <span class="tag-category-count" data-state="ok">已選取 0/3</span>
+			  <span class="tag-category-error"></span>
+		  </div>
+	  </div>
+		
+	  <!--角色拌演-彈出tag選單-->	
+	  <div id="RPG" class="tag-category">
+	  <div class="tag-sub-category">
+		  <div class="tag-category-head">
+			  <span class="tag-category-name">角色拌演</span>
+			  <span class="tag-category-count" data-state="ok">已選取 0/3</span>
+			  <span class="tag-category-error"></span>
+		  </div>
+		  <div class="tag-pill-row">
+		      <div id="RPG-01" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>日系</span></div>
+			  <div id="RPG-02" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>歐美系</span></div>
+			  <div id="RPG-03" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>韓系</span></div>
+		  </div>
+	  </div>
+	  </div>
+		
+	  <!--平台點數-彈出tag選單-->	
+	  <div id="PP" class="tag-category">
+	  <div class="tag-sub-category">
+		  <div class="tag-category-head">
+			  <span class="tag-category-name">平台點數</span>
+			  <span class="tag-category-count" data-state="ok">已選取 0/3</span>
+			  <span class="tag-category-error"></span>
+		  </div>
+		  <div class="tag-pill-row">
+		      <div id="PP-01" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>NFT</span></div>
+			  <div id="PP-02" class="tag-pill small_tag"><span class="tag-pill-dot"></span><span>Metaverse</span></div>
+		  </div>
+	  </div>
+	  </div>
+		
+	  <div class="tag-category" data-group="story">
+		  <div class="tag-category-head">
+			  <span class="tag-category-name">故事題材</span>
+			  <span class="tag-category-count" data-state="ok">已選取 0/3</span>
+			  <span class="tag-category-error"></span>
+		  </div>
+		  <div class="tag-pill-row">
+		      <div class="tag-pill"><span class="tag-pill-dot"></span><span>中國文化</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>三國</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>西遊</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>封神榜</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>布袋戲</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>日本文化</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>科幻</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>奇幻</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>喪屍</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>殭屍</span></div>
+              <div class="tag-pill"><span class="tag-pill-dot"></span><span>女性向</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>校園</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>戀愛</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>武俠</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>修仙</span></div>		 
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>金庸</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>古龍</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>黃易</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>宮廷</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>動漫</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>漫威</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>神話</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>驚悚</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>懸疑</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>古墓</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>尋寶</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>戰爭</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>歷史</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>末日</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>DC</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>部落</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>機甲</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>坦克</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>船艦</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>戰機</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>西方文化</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>'地下城</span></div>
+		  </div>
+	  </div> 
+		
+	  <div class="tag-category" data-group="gameplay">
+		  <div class="tag-category-head">
+			  <span class="tag-category-name">遊戲玩法</span>
+			  <span class="tag-category-count" data-state="ok">已選取 0/3</span>
+			  <span class="tag-category-error"></span>
+		  </div>
+		  <div class="tag-pill-row">
+		      <div class="tag-pill"><span class="tag-pill-dot"></span><span>放置掛機</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>單機</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>轉珠相消</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>回合</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>戰棋</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>PVP</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>PVE</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>PvR</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>沙盒</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>純文字</span></div>
+              <div class="tag-pill"><span class="tag-pill-dot"></span><span>MOBA</span></div>
+			  <div class="tag-pill"><span class="tag-pill-dot"></span><span>MMO</span></div>
+		  </div>
+	  </div> 
+		  
+	</div>
     <div class="tag-modal-footer">
       <span class="tag-modal-status" id="tagModalStatus"></span>
       <button class="tag-modal-done" id="tagModalDone" type="button">完成</button>
@@ -1224,15 +1654,8 @@
   </div>
 </div>
 	
-<!-- 儲存草稿成功 -->
-<div class="modal-overlay3">
-  <div class="modal-box3">
-	<div class="modal-icon-success">✓</div>
-    <p class="modal-message3">草稿已儲存，您可以隨時回來編輯</p>
-    <p class="modal-note3">注意：若已完成填寫需要送審，請點選<b>【送出審核】</b></p>
-    <button class="modal-confirm-btn3" id="modalConfirmBtn">確定</button>
-  </div>
-</div>
+<!-- 儲存草稿提示 -->
+<div id="draftSaveToast" role="status" aria-atomic="true"></div>
 
 <script>
   /* ============================================================
@@ -1240,15 +1663,51 @@
      ============================================================ */
   let currentStep = 1;
   const TOTAL_STEPS = 5;
+  let clickedStep = null;
   const stepComplete = {1:false, 2:false, 3:false, 4:false, 5:false};
 
   const homeEl = document.getElementById('page-home');
   const wizardEl = document.getElementById('page-wizard');
 
+  function createTagChip(label, removeLabel) {
+    const chip = document.createElement('span');
+    chip.className = 'tag-chip';
+    const text = document.createElement('span');
+    text.textContent = label;
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'tag-chip-remove';
+    remove.textContent = '×';
+    remove.setAttribute('aria-label', removeLabel + '：' + label);
+    chip.append(text, remove);
+    return {chip, remove};
+  }
+
+  const shortInput = document.getElementById('field-shortname-input');
+  const shortnameField = document.getElementById('field-shortname-chips');
+
+  shortInput.addEventListener('keydown', event => {
+    // 中文輸入法用 Enter 確認選字時，保留原本的輸入行為。
+    if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return;
+    event.preventDefault();
+    if (event.repeat) return;
+    const name = shortInput.value.trim();
+    if (!name) return;
+
+    const {chip, remove} = createTagChip(name, '移除遊戲簡稱');
+    remove.addEventListener('click', () => {
+      chip.remove();
+      shortInput.focus();
+    });
+    shortInput.before(chip);
+    shortInput.value = '';
+  });
+
   function showPage(page){
     if(page === 'home'){
       homeEl.style.display = '';
       wizardEl.style.display = 'none';
+      updateStepperUI();
     } else {
       homeEl.style.display = 'none';
       wizardEl.style.display = '';
@@ -1284,28 +1743,32 @@
   }
 
   function updateStepperUI(){
+    const wizardOpen = wizardEl.style.display !== 'none';
     for(let i=1;i<=TOTAL_STEPS;i++){
       const node = document.querySelector('.step-node[data-step="'+i+'"]');
       if(!node) continue;
 
-      const badge = node.querySelector('.status-badge');
       node.classList.remove('current','done');
 
-      if(i === currentStep) node.classList.add('current');
+      const isCurrent = wizardOpen && i === currentStep;
+      const isComplete = wizardOpen && stepComplete[i];
+      if(isCurrent) node.classList.add('current');
 
-      if(stepComplete[i]){
-        node.classList.add('done');
-        if(badge){
-          badge.classList.remove('warn');
-          badge.classList.add('ok');
-          badge.textContent = '✓';
-        }
-      } else {
-        if(badge){
-          badge.classList.remove('ok');
-          badge.classList.add('warn');
-          badge.textContent = '!';
-        }
+      const status = node.querySelector('.step-status');
+      if(status){
+        status.id = isCurrent ? 'now' : isComplete ? 'finish' : 'undone';
+        status.textContent = isCurrent ? '目前位置' : isComplete ? '已完成' : '待補充';
+      }
+
+      if(isComplete) node.classList.add('done');
+
+      const circle = node.querySelector('.step-circle');
+      if(circle){
+        const showResult = isComplete || (isCurrent && clickedStep === i);
+        const showWhiteCircle = wizardOpen && clickedStep !== null;
+        circle.textContent = showResult ? (isComplete ? '✓' : '!') : String(i);
+        circle.style.background = showResult ? (isComplete ? '#22A06B' : '#dea869') : (showWhiteCircle ? '#ffffff' : '');
+        circle.style.color = showResult ? '#ffffff' : (showWhiteCircle ? '#398FE0' : '');
       }
     }
 
@@ -1313,8 +1776,9 @@
     const lines = document.querySelectorAll('#stepper .step-line');
     lines.forEach((line, idx)=>{
       const stepBefore = idx + 1;
-      line.classList.toggle('done', !!stepComplete[stepBefore]);
-      line.style.background = stepComplete[stepBefore] ? '#22A06B' : '#398FE0';
+      const isComplete = wizardOpen && !!stepComplete[stepBefore];
+      line.classList.toggle('done', isComplete);
+      line.style.background = isComplete ? '#22A06B' : '#398FE0';
     });
   }
 
@@ -1325,7 +1789,8 @@
     const company = document.getElementById('field-company-input')?.value.trim();
     const service = document.getElementById('field-service-input')?.value.trim();
     const gamecode = document.getElementById('field-gamecode-input')?.value.trim();
-    return !!(company && service && gamecode);
+    const officialName = document.getElementById('field-official-name-input')?.value.trim();
+    return !!(company && service && gamecode && officialName);
   }
 
   function checkStep2Complete(){
@@ -1333,9 +1798,9 @@
     if(typeof saveCurrentLangData === 'function') saveCurrentLangData();
 
     // 完成條件：除了「遊戲簡稱」外，語系內容只要有「任一語系」的
-    // 遊戲名稱＋文字介紹填寫完成即可，不要求所有語系都填寫。
+    // 只要同一語系填妥遊戲名稱、文字介紹與顯示地區。
     const langsFilled = Object.values(langData).some(d =>
-      !!(d && d.name && d.name.trim() && d.desc && d.desc.trim())
+      !!(d?.name?.trim() && d?.desc?.trim() && d.areas?.length)
     );
 
     // 注意：不檢查 #field-shortname-input（遊戲簡稱為非必填）
@@ -1352,7 +1817,8 @@
       uploader.getAllImageFiles().some(item => !!item.file));
 
     // 遊戲標籤
-    const tagsFilled = !!document.getElementById('field-tags-input')?.value.trim();
+    const tagCategories = document.querySelectorAll('#tagModalBody .tag-category[data-group]');
+    const tagsFilled = [...tagCategories].every(category => category.querySelector('.tag-pill.selected'));
 
     // 遊玩裝置：至少勾選 1 項
     const deviceFilled = Array.from(
@@ -1366,29 +1832,15 @@
            tagsFilled && deviceFilled && ratingFilled;
   }
 
-  function checkStep3Complete(){
-    // Step 3「儲值入口」不設定必填條件。
-    // 只要離開 Step 3（點擊上一步、下一步或右側其他步驟），
-    // 即視為此步驟完成並顯示綠色。
-    return true;
-  }
-
-  function checkStep4Complete(){
-    // 此區塊原本沒有必填欄位，因此視為完成
-    return true;
-  }
-
-  function checkStep5Complete(){
-    return !!document.getElementById('field-datetime-input')?.value.trim();
-  }
-
   function evaluateStepComplete(step){
     if(step === 1) return checkStep1Complete();
     if(step === 2) return checkStep2Complete();
-    if(step === 3) return checkStep3Complete();
-    if(step === 4) return checkStep4Complete();
-    if(step === 5) return checkStep5Complete();
-    return false;
+    if(step === 3){
+      const selectedMethods = topupMethods.filter(({checkbox}) => checkbox.checked);
+      return selectedMethods.length > 0 && selectedMethods.every(isTopupMethodComplete);
+    }
+    // 第 4 至 5 步沒有星號標示的欄位。
+    return step >= 4 && step <= TOTAL_STEPS;
   }
 
   function evaluateAndMarkStep(step){
@@ -1443,16 +1895,24 @@
       e.stopPropagation();
       const target = parseInt(node.getAttribute('data-step'), 10);
       if(!target) return;
+      clickedStep = target;
 
       if(target === currentStep){
+        updateStepperUI();
         document.querySelector('.content-card')?.scrollIntoView({
           behavior:'smooth',
           block:'start'
         });
-        return;
+      } else {
+        goToStep(target);
       }
 
-      goToStep(target);
+      if(target === 5 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        const title = document.getElementById('launch-ready-title');
+        title.classList.remove('fade-in-letters');
+        void title.offsetWidth;
+        title.classList.add('fade-in-letters');
+      }
     });
   });
 
@@ -1488,11 +1948,48 @@
   /* ============================================================
      Home -> Wizard entry / reset
      ============================================================ */
+  const socialPlatforms = document.getElementById('social-platforms');
+  const extraSocialFields = document.getElementById('extra-social-fields');
+  const emptySocialPlatforms = document.getElementById('social-platforms-empty');
+  const socialFieldTemplate = document.getElementById('social-field-template');
+
+  socialPlatforms.addEventListener('click', event => {
+    const button = event.target.closest('.social-add');
+    if(!button || button.hidden) return;
+
+    const field = socialFieldTemplate.content.firstElementChild.cloneNode(true);
+    const name = button.querySelector('.social-name').textContent;
+    const input = field.querySelector('input');
+    const label = field.querySelector('label');
+    const remove = field.querySelector('.social-remove');
+
+    input.id = 'field-social-' + button.dataset.platform;
+    input.name = 'social-' + button.dataset.platform;
+    input.placeholder = '提供遊戲 ' + name + ' 連結';
+    label.htmlFor = input.id;
+    label.textContent = name + ' 連結';
+    remove.setAttribute('aria-label', '移除 ' + name + ' 連結');
+    field.prepend(button.querySelector('.social-icon').cloneNode(true));
+
+    remove.addEventListener('click', () => {
+      field.remove();
+      button.hidden = false;
+      emptySocialPlatforms.hidden = true;
+      button.focus();
+    });
+
+    extraSocialFields.append(field);
+    button.hidden = true;
+    emptySocialPlatforms.hidden = Boolean(socialPlatforms.querySelector('.social-add:not([hidden])'));
+    input.focus();
+  });
+
   function resetWizardForm(){
     // step1
     document.getElementById('field-company-input').value = '';
     document.getElementById('field-service-input').value = '';
     document.getElementById('field-gamecode-input').value = '';
+    document.getElementById('field-official-name-input').value = '';
     document.getElementById('field-company').classList.remove('error');
     document.querySelector('#field-company .field-error-msg').style.display = 'none';
 
@@ -1512,17 +2009,19 @@
       resetZhTab.classList.add('active');
       resetZhTab.classList.add('displaynone');
     }
+    langFieldSlide?.cancel();
     const resetLangFieldBox = document.getElementById('langFieldBox');
     if(resetLangFieldBox) resetLangFieldBox.style.display = 'none';
     loadLangData('zh');
-    document.getElementById('field-shortname-input').value = '';
+    shortInput.value = '';
+    shortnameField.querySelectorAll('.tag-chip').forEach(chip => chip.remove());
 
     document.getElementById('iconUpload').classList.remove('filled');
     if(typeof clearIconImage === 'function') clearIconImage();
     document.querySelectorAll('.icu6-card').forEach(b=>b.classList.remove('filled'));
     if(typeof clearAllCarouselImages === 'function') clearAllCarouselImages();
     document.getElementById('field-tags-input').value = '';
-    TAG_CATEGORIES.forEach(cat=>tagSelections[cat.key].clear());
+    if(window.resetTagSelections) window.resetTagSelections();
     document.querySelectorAll('input[name="playDevice"]').forEach(cb=>cb.checked=false);
     document.getElementById('field-rating-select').value = '';
 
@@ -1538,16 +2037,22 @@
     // step4
     document.getElementById('field-website-input').value = '';
     document.getElementById('field-fanpage-input').value = '';
+    extraSocialFields.replaceChildren();
+    socialPlatforms.querySelectorAll('.social-add').forEach(button => { button.hidden = false; });
+    emptySocialPlatforms.hidden = true;
 
     // step5
     document.getElementById('field-datetime-input').value = '';
     selectedDate = null;
     document.getElementById('simulateFailToggle').checked = false;
 
-    stepComplete[1]=stepComplete[2]=stepComplete[3]=stepComplete[4]=stepComplete[5]=false;
+    for(let step = 1; step <= TOTAL_STEPS; step++){
+      stepComplete[step] = false;
+    }
   }
 
   function enterWizard(){
+    clickedStep = null;
     resetWizardForm();
     currentStep = 1;
     showPage('wizard');
@@ -1574,12 +2079,6 @@
     document.getElementById('langAddMenu').classList.remove('open');
   });
 
-  // demo: allow clicking the readonly select-style input to fill a sample value
-  document.getElementById('field-service-input').addEventListener('click', function(){
-    this.value = '小兵來對決 / binfight';
-    this.readOnly = true;
-  });
-
   /* ============================================================
      Step 2: Language tabs
      ============================================================ */
@@ -1588,7 +2087,6 @@
   const LANG_ADD_MENU_DEFAULT_HTML = document.getElementById('langAddMenu').innerHTML;
 
   const nameInput = document.getElementById('field-gamename-input');
-  const shortInput = document.getElementById('field-shortname-input');
   const descInput = document.getElementById('field-desc-input');
 
   function getCurrentAreaNames(){
@@ -1670,9 +2168,20 @@
      Step 2: 語系內容顯示控制
      初始不顯示任何語系內容；只有透過「＋ 新增語系」選擇語系後才顯示。
      ============================================================ */
+  let langFieldSlide;
+
   function showLangFieldBox(){
     const box = document.getElementById('langFieldBox');
-    if(box) box.style.display = 'block';
+    langFieldSlide?.cancel();
+    box.style.display = 'block';
+
+    if(!box.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const height = getComputedStyle(box).height;
+    langFieldSlide = box.animate([
+      { height: '0px', clipPath: 'inset(0 0 100% 0)', overflow: 'hidden' },
+      { height, clipPath: 'inset(0)', overflow: 'hidden' }
+    ], { duration: 1000, easing: 'ease-out' });
   }
 
   // Step 2：目前已新增語系中的第 1 個頁籤顯示桃紅色 *，其餘頁籤不顯示
@@ -1773,10 +2282,10 @@
     const label = item.getAttribute('data-label');
     langAddMenu.classList.remove('open');
 
-    // 實際選擇語系並展開欄位後，才隱藏尚未新增語系提示
-    showLangFieldBox();
+    // 選擇語系後先移除空白提示，再由上往下展開欄位。
     const notReady = document.querySelector('.not-ready');
     if(notReady) notReady.style.display = 'none';
+    showLangFieldBox();
 
     const existingTab = document.querySelector('.lang-tab[data-lang="'+lang+'"]');
 
@@ -1847,135 +2356,86 @@
   /* ============================================================
      Step 3: 儲值入口 — 依「儲值方式」勾選狀態顯示對應欄位
      ============================================================ */
-  const topupWeb = document.getElementById('topup-web');
-  const topupMobile = document.getElementById('topup-mobile');
-  const topupPC = document.getElementById('topup-pc');
-  const topupSectionWeb = document.getElementById('topup-section-web');
-  const topupSectionMobile = document.getElementById('topup-section-mobile');
-  const topupSectionPC = document.getElementById('topup-section-pc');
+  const topupMethods = ['web', 'mobile', 'pc'].map(method => {
+    const option = document.getElementById('method_' + method);
+    const section = document.getElementById('topup-section-' + method);
+    return {
+      option,
+      section,
+      checkbox: option.querySelector('input[name="topupMethod"]'),
+      status: option.querySelector('.status'),
+      sectionStatus: section.querySelector('.status'),
+      inputs: [...section.querySelectorAll('input[type="text"]')]
+    };
+  });
+
+  const topupUrlErrors = new Map(['webshop', 'iosappstore'].map(field => [
+    document.getElementById('field-' + field + '-input'),
+    document.getElementById('field-' + field + '-error')
+  ]));
+
+  function isValidTopupUrl(input){
+    const value = input.value.trim();
+    if(!/^https?:\/\/[^/\s\\][^\s\\]*$/i.test(value)) return false;
+    try {
+      return Boolean(new URL(value).hostname);
+    } catch {
+      return false;
+    }
+  }
+
+  function isTopupMethodComplete({inputs}){
+    const requiredInputs = inputs.filter(input => input.closest('.field-group')?.querySelector('.required-star'));
+    return requiredInputs.every(input => topupUrlErrors.has(input)
+      ? isValidTopupUrl(input)
+      : input.value.trim() !== '');
+  }
+
+  const topupMethodPrompt = document.querySelector('.topup-method-prompt');
+  const topupMethodHint = document.querySelector('#topup-account-not-shared-group .tooltop-hint2');
 
   function updateTopupSections(){
-    topupSectionWeb.style.display = topupWeb.checked ? 'block' : 'none';
-    topupSectionMobile.style.display = topupMobile.checked ? 'block' : 'none';
-    topupSectionPC.style.display = topupPC.checked ? 'block' : 'none';
-  }
-  [topupWeb, topupMobile, topupPC].forEach(cb=>{
-    cb.addEventListener('change', updateTopupSections);
-  });
-
-  /* ============================================================
-     Step 2: Tag selection modal
-     ============================================================ */
-  const TAG_CATEGORIES = [
-    { key: 'product', name: '產品分類', options: ['線上遊戲','網頁遊戲','手機遊戲','單機遊戲','會員','金流平台','直播交友','棋牌益智','動漫平台','娛樂命理','社群平台','遊戲平台','AI','工具軟體'] },
-    { key: 'genre', name: '遊戲類型', options: ['動作冒險','棋牌益智','休閒娛樂','電子書籍','家庭教育','音樂節奏','社交互動','運動競速','策略摸擬','益智解謎','角色拌演','卡牌桌遊','平台點數'] },
-	{ key: 'type', name: '動作冒險', options: ['格鬥','打擊','射擊','生存',] },
-    { key: 'story', name: '故事題材', options: ['中國文化','三國','西遊','封神榜','布袋戲','日本文化','科幻','奇幻','喪屍','殭屍','女性向','校園','戀愛','武俠','修仙','金庸','古龍','黃易','宮廷','動漫','漫威','神話','驚悚','懸疑','古墓','尋寶','戰爭','歷史','末日','DC','部落','機甲','坦克','船艦','戰機','西方文化','地下城'] },
-    { key: 'gameplay', name: '遊戲玩法', options: ['放置掛機','單機','轉珠相消','回合','戰棋','PVP','PVE','RvR','沙盒','純文字','MOBA','MMO'] }
-  ];
-  const MAX_PER_CATEGORY = 3;
-  const tagSelections = {};
-  TAG_CATEGORIES.forEach(cat => tagSelections[cat.key] = new Set());
-
-  const tagModalOverlay = document.getElementById('tagModalOverlay');
-  const tagModalBody = document.getElementById('tagModalBody');
-  const tagModalStatus = document.getElementById('tagModalStatus');
-
-  function renderTagModal(){
-    tagModalBody.innerHTML = '';
-    TAG_CATEGORIES.forEach(cat=>{
-      const catDiv = document.createElement('div');
-      catDiv.className = 'tag-category';
-      const head = document.createElement('div');
-      head.className = 'tag-category-head';
-      head.innerHTML = '<span class="tag-category-name">' + cat.name + '</span>' +
-        '<span class="tag-category-error" id="err-' + cat.key + '"></span>';
-      catDiv.appendChild(head);
-
-      const row = document.createElement('div');
-      row.className = 'tag-pill-row';
-      cat.options.forEach(opt=>{
-        const pill = document.createElement('div');
-        pill.className = 'tag-pill';
-        if(tagSelections[cat.key].has(opt)) pill.classList.add('selected');
-        pill.innerHTML = '<span class="tag-pill-dot"></span><span>' + opt + '</span>';
-        pill.addEventListener('click', ()=> toggleTag(cat.key, opt));
-        row.appendChild(pill);
-      });
-      catDiv.appendChild(row);
-      tagModalBody.appendChild(catDiv);
+    const hasOpenMethod = topupMethods.some(({checkbox}) => checkbox.checked);
+    topupMethodPrompt.style.display = hasOpenMethod ? '' : 'none';
+    topupMethodHint.style.display = hasOpenMethod ? 'none' : '';
+    topupUrlErrors.forEach((error, input) => {
+      const invalid = input.value.trim() !== '' && !isValidTopupUrl(input);
+      error.style.display = invalid ? '' : 'none';
+      input.setAttribute('aria-invalid', String(invalid));
     });
-    updateTagStatus();
-  }
-
-  function showCategoryError(key, message){
-    const el = document.getElementById('err-' + key);
-    if(!el) return;
-    el.textContent = message;
-    el.classList.add('show');
-  }
-  function clearCategoryError(key){
-    const el = document.getElementById('err-' + key);
-    if(!el) return;
-    el.textContent = '';
-    el.classList.remove('show');
-  }
-
-  function toggleTag(key, label){
-    const set = tagSelections[key];
-    if(set.has(label)){
-      set.delete(label);
-      clearCategoryError(key);
-    } else {
-      if(set.size >= MAX_PER_CATEGORY){
-        showCategoryError(key, '每項標籤類別最多3項');
-        return;
-      }
-      set.add(label);
-      clearCategoryError(key);
-    }
-    renderTagModal();
-  }
-
-  function updateTagStatus(){
-    const allFilled = TAG_CATEGORIES.every(cat => tagSelections[cat.key].size > 0);
-    if(allFilled){
-      tagModalStatus.textContent = '已完成所有分類的標籤選擇';
-      tagModalStatus.classList.add('ok');
-    } else {
-      tagModalStatus.textContent = '請至少為每個分類選擇1個標籤';
-      tagModalStatus.classList.remove('ok');
-    }
-  }
-
-  function openTagModal(){
-    renderTagModal();
-    tagModalOverlay.classList.add('open');
-  }
-  function closeTagModal(){
-    tagModalOverlay.classList.remove('open');
-  }
-
-  document.getElementById('btnTagSelect').addEventListener('click', openTagModal);
-  document.getElementById('tagModalClose').addEventListener('click', closeTagModal);
-  tagModalOverlay.addEventListener('click', (e)=>{ if(e.target === tagModalOverlay) closeTagModal(); });
-
-  document.getElementById('tagModalDone').addEventListener('click', ()=>{
-    let hasError = false;
-    TAG_CATEGORIES.forEach(cat=>{
-      if(tagSelections[cat.key].size === 0){
-        showCategoryError(cat.key, '至少需要選擇1個標籤選項');
-        hasError = true;
-      }
+    topupMethods.forEach(({option, section, checkbox, status, sectionStatus, inputs}) => {
+      const expanded = checkbox.checked;
+      const complete = isTopupMethodComplete({inputs});
+      const statusId = complete ? 'finish' : 'undone';
+      const statusText = complete ? '已完成' : '待填寫';
+      sectionStatus.id = statusId;
+      sectionStatus.textContent = statusText;
+      section.style.display = expanded ? 'block' : 'none';
+      option.setAttribute('aria-expanded', String(expanded));
+      status.textContent = expanded ? statusText : '';
+      if(expanded) status.id = statusId;
+      else status.removeAttribute('id');
     });
-    if(hasError) return;
-    const allTags = [];
-    TAG_CATEGORIES.forEach(cat=>{ tagSelections[cat.key].forEach(t => allTags.push(t)); });
-    const tagsInputEl = document.getElementById('field-tags-input');
-    tagsInputEl.value = allTags.join('、');
-    tagsInputEl.dispatchEvent(new Event('input', {bubbles:true}));
-    closeTagModal();
+    evaluateAndMarkStep(3);
+  }
+
+  topupMethods.forEach(({option, section, checkbox}) => {
+    checkbox.tabIndex = -1;
+    option.addEventListener('click', event => {
+      if(event.target !== checkbox) checkbox.click();
+    });
+    option.addEventListener('keydown', event => {
+      if(event.target !== option || (event.key !== 'Enter' && event.key !== ' ')) return;
+      event.preventDefault();
+      if(!event.repeat) checkbox.click();
+    });
+    checkbox.addEventListener('change', updateTopupSections);
+    section.addEventListener('input', updateTopupSections);
+    section.addEventListener('change', updateTopupSections);
   });
+  updateTopupSections();
+
+  /* Step 2: 標籤彈窗與已選標籤由頁尾的程式處理 */
 
   /* ============================================================
      Step 5: Datetime picker
@@ -2093,18 +2553,25 @@
      規則：僅以「期望上架時間」欄位是否填寫，作為送出審核成功與否的判斷示意，
      其餘欄位維持原型示意，不強制檢查。
      ============================================================ */
+  const draftSaveToast = document.getElementById('draftSaveToast');
+  let draftSaveToastTimer;
+
   function handleSaveDraft(){
+    clearTimeout(draftSaveToastTimer);
     const simulateFail = document.getElementById('simulateFailToggle').checked;
     if(simulateFail){
+      draftSaveToast.textContent = '';
       showModal(false, '儲存草稿失敗，請再嘗試，或聯絡您的遊戲在MyCard運營人員', '', null);
     } else {
-      showModal(true, '草稿已儲存，您可以隨時回來編輯', '注意：若已完成填寫需要送審，請點選<b>【送出審核】</b>', ()=>{ showPage('home'); });
+      draftSaveToast.textContent = '草稿已儲存，您可以隨時回來編輯';
+      draftSaveToastTimer = setTimeout(() => {
+        draftSaveToast.textContent = '';
+      }, 2000);
     }
   }
 
   function handleSubmit(){
     if(!dtInput.value.trim()){
-      stepComplete[5] = false;
       if(currentStep !== 5){
         currentStep = 5;
         showStepContent(5);
@@ -2114,12 +2581,13 @@
       dtInput.focus();
       return;
     }
-    stepComplete[5] = true;
     updateStepperUI();
     showModal(true, '已收到您的審核資料，將由運營為您審核', '', ()=>{ showPage('home'); });
   }
 
-  document.getElementById('btnSave').addEventListener('click', handleSaveDraft);
+  ['btnSave', 'btnDraft', 'btnDraft2', 'btnDraft3', 'btnDraft4', 'btnDraft5'].forEach(id => {
+    document.getElementById(id).addEventListener('click', handleSaveDraft);
+  });
   document.getElementById('btnSaveTop').addEventListener('click', handleSubmit);
   document.getElementById('btnSubmit').addEventListener('click', handleSubmit);
   document.getElementById('btnPreview').addEventListener('click', ()=>{
@@ -2216,6 +2684,12 @@
 
   // 縮圖上的重新選擇圖片按鈕
   reselectButton.addEventListener("click", openFileDialog);
+
+  // 縮圖右上角刪除按鈕
+  document.getElementById("iconRemoveButton")?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    window.clearIconImage();
+  });
 
   // 從電腦選取圖片
   fileInput.addEventListener("change", () => {
@@ -2502,6 +2976,18 @@ function renderAreaSelection(lang) {
     item.setAttribute('aria-disabled', locked ? 'true' : 'false');
 
     item.textContent = selected ? '✓ ' + areaName : areaName;
+
+    if (locked) {
+      item.insertAdjacentHTML('afterbegin', `
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+             viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             style="vertical-align: -2px; margin-inline-end: 4px;"
+             aria-hidden="true" focusable="false">
+          <rect x="5" y="10" width="14" height="11" rx="2"/>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+        </svg>`.trim());
+    }
   });
 }
 </script>
@@ -2645,6 +3131,132 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 });
+</script>
+
+<script>
+(() => {
+  const overlay = document.getElementById('tagModalOverlay');
+  const body = document.getElementById('tagModalBody');
+  const input = document.getElementById('field-tags-input');
+  const chips = document.getElementById('field-tag-chips');
+  const openButton = document.getElementById('btnTagSelect');
+  const closeButton = document.getElementById('tagModalClose');
+  const status = document.getElementById('tagModalStatus');
+  const categories = [...body.querySelectorAll('.tag-category')];
+  const pills = [...body.querySelectorAll('.tag-pill')];
+  const selected = new Set();
+  const maxTags = 3;
+
+  // 同名標籤可能出現在不同分類，以按鈕元素辨識各自的選取狀態。
+  function selectedIn(category) {
+    return [...selected].filter(pill => pill.closest('.tag-category') === category);
+  }
+
+  function setSelected(pill, active) {
+    pill.classList.toggle('selected', active);
+    if (active) selected.add(pill);
+    else selected.delete(pill);
+
+    if (pill.dataset.panel) {
+      const selectedPill = document.getElementById(pill.id + 'r');
+      const panel = document.getElementById(pill.dataset.panel);
+      pill.hidden = active;
+      selectedPill.hidden = !active;
+      selectedPill.style.display = active ? 'inline-flex' : '';
+      if (!active) selectedIn(panel).forEach(child => setSelected(child, false));
+      panel.hidden = !active;
+      panel.style.display = active ? 'block' : '';
+    }
+  }
+
+  function updateCounts(showRequired = false) {
+    let valid = true;
+    categories.forEach(category => {
+      const count = selectedIn(category).length;
+      const badge = category.querySelector('.tag-category-count');
+      const error = category.querySelector('.tag-category-error');
+      const missing = showRequired && category.hasAttribute('data-group') && count === 0;
+      const full = count >= maxTags;
+      if (missing) valid = false;
+      if (badge) {
+        badge.textContent = '已選取 ' + count + '/' + maxTags;
+        badge.dataset.state = full ? 'full' : 'ok';
+      }
+      if (error) {
+        error.textContent = missing ? '至少需要選擇1個標籤選項' : full ? '每項標籤類別最多3項' : '';
+        error.classList.toggle('show', missing || full);
+      }
+    });
+    return valid;
+  }
+
+  function renderChips() {
+    const labels = [];
+    const fragment = document.createDocumentFragment();
+    pills.filter(pill => selected.has(pill)).forEach(pill => {
+      const label = pill.textContent.trim();
+      labels.push(label);
+      const {chip, remove} = createTagChip(label, '移除標籤');
+      remove.addEventListener('click', () => {
+        const index = [...chips.children].indexOf(chip);
+        setSelected(pill, false);
+        updateCounts();
+        renderChips();
+        (chips.children[index]?.lastElementChild ||
+          chips.lastElementChild?.lastElementChild || openButton).focus();
+      });
+      fragment.append(chip);
+    });
+    chips.replaceChildren(fragment);
+    input.value = labels.join('、');
+    evaluateAndMarkStep(2);
+  }
+
+  body.addEventListener('click', event => {
+    const clicked = event.target.closest('.tag-pill, .tag-pill-selected');
+    if (!clicked) return;
+    const pill = clicked.classList.contains('tag-pill-selected')
+      ? document.getElementById(clicked.id.slice(0, -1))
+      : clicked;
+    const active = selected.has(pill);
+    if (!active && selectedIn(pill.closest('.tag-category')).length >= maxTags) return;
+    setSelected(pill, !active);
+    status.textContent = '';
+    updateCounts();
+    renderChips();
+  });
+
+  function closeModal() {
+    overlay.classList.remove('open');
+    openButton.focus();
+  }
+
+  openButton.addEventListener('click', () => {
+    overlay.classList.add('open');
+    status.textContent = '';
+    updateCounts();
+    closeButton.focus();
+  });
+  closeButton.addEventListener('click', closeModal);
+  overlay.addEventListener('click', event => {
+    if (event.target === overlay) closeModal();
+  });
+  overlay.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeModal();
+  });
+  document.getElementById('tagModalDone').addEventListener('click', () => {
+    if (updateCounts(true)) closeModal();
+    else status.textContent = '請完成各分類的標籤選擇。';
+  });
+
+  window.resetTagSelections = () => {
+    pills.forEach(pill => setSelected(pill, false));
+    status.textContent = '';
+    updateCounts();
+    renderChips();
+  };
+  window.resetTagSelections();
+})();
 </script>
 
 </body>

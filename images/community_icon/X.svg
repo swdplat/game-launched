@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_圖層_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 96.37 96.37">
+  <!-- Generator: Adobe Illustrator 30.6.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 109)  -->
+  <defs>
+    <style>
+      .st0 {
+        stroke: #fff;
+        stroke-miterlimit: 10;
+        stroke-width: .1px;
+      }
+
+      .st1 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <circle class="st0" cx="48.18" cy="48.18" r="48.13"/>
+  <path class="st1" d="M18.53,20.3l23.01,30.76-23.15,25.01h5.21l20.27-21.9,16.38,21.9h17.73l-24.3-32.49,21.55-23.28h-5.21l-18.67,20.17-15.08-20.17h-17.73ZM26.2,24.13h8.15l35.97,48.1h-8.15L26.2,24.13Z"/>
+</svg>
